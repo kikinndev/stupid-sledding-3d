@@ -1,0 +1,363 @@
+[gd_scene format=3 uid="uid://dgf7niqlcw26y"]
+
+[ext_resource type="Script" uid="uid://b62ch6ng1mp3n" path="res://Scripts/player.gd" id="1_i1ew7"]
+[ext_resource type="PackedScene" uid="uid://cyh7scnlhidyh" path="res://Resources/Skins/kiwi.tscn" id="2_1qpys"]
+[ext_resource type="PackedScene" uid="uid://dfrdr5vx4uwnp" path="res://Resources/Skins/sleddingkid.tscn" id="2_h3mv7"]
+[ext_resource type="PackedScene" uid="uid://c1tftub4w60ws" path="res://Resources/Skins/toddle.tscn" id="2_skhj4"]
+[ext_resource type="PackedScene" uid="uid://dxny3e7cfipdv" path="res://Resources/Skins/shoe.tscn" id="3_id0qi"]
+[ext_resource type="PackedScene" uid="uid://cfwyxj3lkbkoi" path="res://Resources/Skins/Sleds/sled.tscn" id="4_e0r74"]
+[ext_resource type="PackedScene" uid="uid://dpryay4cvidrf" path="res://Resources/Skins/captpaw.tscn" id="4_h3mv7"]
+[ext_resource type="Shader" uid="uid://b8j6dx6iu0oef" path="res://Shaders/outline.gdshader" id="5_1qpys"]
+[ext_resource type="AudioStream" uid="uid://dqjemrsjou8my" path="res://Assets/Audio/SFX/explosion.mp3" id="6_e0r74"]
+[ext_resource type="AudioStream" uid="uid://cdigsjwxhlk5b" path="res://Assets/Audio/SFX/sledding.mp3" id="7_id0qi"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fbnhs"]
+radius = 1.1478384
+
+[sub_resource type="Animation" id="Animation_v158k"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skins:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_o5yvi"]
+resource_name = "idle"
+length = 0.245
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skins:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.16666667),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_h4fw4"]
+resource_name = "left"
+length = 0.26
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skins:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667),
+"transitions": PackedFloat32Array(0.40612614, 1.6817918),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.27925268, -0.29496065, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ldgsr"]
+resource_name = "right"
+length = 0.26
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skins:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667),
+"transitions": PackedFloat32Array(0.40612614, 1.6817918),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.27925268, 0.29496065, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_o5yvi"]
+_data = {
+&"RESET": SubResource("Animation_v158k"),
+&"idle": SubResource("Animation_o5yvi"),
+&"left": SubResource("Animation_h4fw4"),
+&"right": SubResource("Animation_ldgsr")
+}
+
+[sub_resource type="Curve" id="Curve_nb51f"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.58426976), 0.0, 0.0, 0, 0, Vector2(0.59411764, 2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_1phco"]
+curve = SubResource("Curve_nb51f")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nnt18"]
+spread = 180.0
+initial_velocity_max = 1.0
+gravity = Vector3(-3.93, 1.37, 0)
+scale_curve = SubResource("CurveTexture_1phco")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ewbju"]
+render_priority = 0
+shader = ExtResource("5_1qpys")
+shader_parameter/outline_color = Color(0.105000004, 0.22341661, 0.35, 1)
+shader_parameter/outline_width = 0.03200000152
+
+[sub_resource type="Shader" id="Shader_pbcyl"]
+code = "shader_type spatial;
+
+group_uniforms Shader.Albedo;
+uniform vec4 albedo_color : source_color  = vec4(1.0);
+uniform sampler2D albedo_texture;
+
+group_uniforms Shader.Light;
+uniform bool use_stepped = true;
+uniform float steps = 3.0;
+uniform float step_smoothness : hint_range(0.0, 1.0, 0.05) = 0.3;
+uniform vec4 shadow_tint : source_color;
+uniform float shadow_tint_amount : hint_range(0.0, 1.0, 0.1) = 0.4;
+
+group_uniforms Shader.Specular;
+uniform float specular : hint_range(0.0, 1.0, 0.05) = 0.0;
+
+group_uniforms Shader.Normal;
+uniform float normal_strength : hint_range(0.0, 1.0, 0.05) = 0.0;
+uniform sampler2D normal_texture;
+
+group_uniforms Shader.Rim;
+uniform bool use_rim = true;
+uniform vec4 rim_color : source_color = vec4(1.0);
+uniform float rim_amount = 2.0;
+uniform float rim_smoothness = 0.2;
+uniform float rim_mask_shadow : hint_range(0.0, 1.0, 0.05) = 1.0;
+uniform float rim_blend : hint_range(0.0, 1.0, 0.05) = 1.0;
+
+group_uniforms Shader.Pattern;
+uniform bool use_pattern = true;
+uniform sampler2D pattern_texture;
+uniform int pattern_uv_mode : hint_enum(\"UV\", \"Screen\", \"Local Screen\") = 2;
+uniform float pattern_tiling = 32.0;
+uniform float pattern_amount : hint_range(0.0, 1.0, 0.05) = 0.5;
+uniform float pattern_smoothness : hint_range(0.0, 1.0, 0.05) = 0.5;
+uniform float pattern_blend : hint_range(0.0, 1.0, 0.05) = 0.2;
+
+varying vec4 node_position;
+
+float fresnel(float amount, vec3 normal, vec3 view)
+{
+	return pow((1.0 - clamp(dot(normalize(normal), normalize(view)), 0.0, 1.0 )), amount);
+}
+
+vec2 pattern_uv(vec2 uv, vec2 screen_uv){
+	vec2 p_uv = uv;
+	if(pattern_uv_mode == 1) { p_uv = screen_uv; }
+	if(pattern_uv_mode == 2) { p_uv = (screen_uv * 2.0 - 1.0) * node_position.w - node_position.xy; }
+	return p_uv;
+}
+
+float shape_value(float value, vec2 uv, vec2 screen_size){
+	float aspect = screen_size.y / screen_size.x;
+	vec2 pattern_uv = uv * pattern_tiling * vec2(1.0, aspect);
+	float shadow_pattern = texture(pattern_texture, pattern_uv).r;
+	shadow_pattern = clamp(smoothstep(shadow_pattern - pattern_smoothness, shadow_pattern + pattern_smoothness, value + pattern_amount), 0.0, value + pattern_amount);
+	return shadow_pattern;
+}
+
+void vertex() {
+	 node_position = (PROJECTION_MATRIX * vec4(NODE_POSITION_VIEW, 1.0));
+}
+
+void fragment() {
+	vec4 albedo = texture(albedo_texture, UV) * albedo_color;
+	vec4 normal_map = texture(normal_texture, UV);
+
+	ALBEDO = albedo.rgb;
+
+	NORMAL_MAP = mix(vec3(0.5,0.5,1.0), normal_map.rgb, normal_strength);
+
+	SPECULAR = specular;
+}
+
+void light () {
+	float ndotl = clamp(dot(NORMAL,LIGHT),0.0,1.0) * ATTENUATION;
+
+	float light = ndotl;
+
+	if(use_stepped){
+		float light_mult = light * steps;
+		float step_base = floor(light_mult);
+		float light_factor = light_mult - step_base;
+
+		light_factor = smoothstep(0.5 - step_smoothness, 0.5 + step_smoothness, light_factor);
+		light = (step_base + light_factor) / steps;
+	}
+
+	if(use_pattern){
+		vec2 p_uv = pattern_uv(UV, SCREEN_UV);
+
+		light = mix(light, shape_value(light, p_uv, VIEWPORT_SIZE), pattern_blend);
+	}
+
+	vec3 diffuse = vec3(light) * (LIGHT_COLOR / PI);
+	diffuse = (shadow_tint.rgb * (1.0 - (light)) * shadow_tint_amount) + diffuse * light;
+
+	if(use_rim){
+		float rim_value = fresnel(rim_amount, NORMAL, VIEW);
+		rim_value = smoothstep(0.5 - (rim_smoothness / 2.0), 0.5 + (rim_smoothness / 2.0), rim_value);
+		rim_value = mix(rim_value, rim_value * light, rim_mask_shadow);
+
+		diffuse += rim_color.rgb * rim_value * rim_blend;
+	}
+
+	DIFFUSE_LIGHT += diffuse;
+	SPECULAR_LIGHT += vec3(pow(light, 50.0)) * specular;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nb51f"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_ewbju")
+shader = SubResource("Shader_pbcyl")
+shader_parameter/albedo_color = Color(0.93, 1, 1, 1)
+shader_parameter/use_stepped = true
+shader_parameter/steps = 2.0
+shader_parameter/step_smoothness = 0.0
+shader_parameter/shadow_tint = Color(0.15103002, 0.002199998, 0.22, 1)
+shader_parameter/shadow_tint_amount = 0.4
+shader_parameter/specular = 0.0
+shader_parameter/normal_strength = 0.0
+shader_parameter/use_rim = true
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/rim_amount = 25.55
+shader_parameter/rim_smoothness = 0.0
+shader_parameter/rim_mask_shadow = 0.0
+shader_parameter/rim_blend = 0.30000000447036
+shader_parameter/use_pattern = false
+shader_parameter/pattern_uv_mode = 2
+shader_parameter/pattern_tiling = 32.0
+shader_parameter/pattern_amount = 0.5
+shader_parameter/pattern_smoothness = 0.5
+shader_parameter/pattern_blend = 0.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_rfjv2"]
+material = SubResource("ShaderMaterial_nb51f")
+radius = 0.2
+height = 0.4
+radial_segments = 8
+rings = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_nb51f"]
+curve = SubResource("Curve_nb51f")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1phco"]
+spread = 180.0
+initial_velocity_max = 3.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_nb51f")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iivbl"]
+render_priority = 0
+shader = ExtResource("5_1qpys")
+shader_parameter/outline_color = Color(0.35, 0.035000008, 0.10849994, 1)
+shader_parameter/outline_width = 0.03200000152
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_85qyi"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_iivbl")
+shader = SubResource("Shader_pbcyl")
+shader_parameter/albedo_color = Color(1, 0.2166667, 0, 1)
+shader_parameter/use_stepped = true
+shader_parameter/steps = 2.0
+shader_parameter/step_smoothness = 0.0
+shader_parameter/shadow_tint = Color(0.15103002, 0.002199998, 0.22, 1)
+shader_parameter/shadow_tint_amount = 0.4
+shader_parameter/specular = 0.0
+shader_parameter/normal_strength = 0.0
+shader_parameter/use_rim = true
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/rim_amount = 25.55
+shader_parameter/rim_smoothness = 0.0
+shader_parameter/rim_mask_shadow = 0.0
+shader_parameter/rim_blend = 0.30000000447036
+shader_parameter/use_pattern = false
+shader_parameter/pattern_uv_mode = 2
+shader_parameter/pattern_tiling = 32.0
+shader_parameter/pattern_amount = 0.5
+shader_parameter/pattern_smoothness = 0.5
+shader_parameter/pattern_blend = 0.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_nnt18"]
+material = SubResource("ShaderMaterial_85qyi")
+radius = 0.2
+height = 0.4
+radial_segments = 8
+rings = 3
+
+[node name="Player" type="CharacterBody3D" unique_id=1235041936]
+transform = Transform3D(0.61, 0, 0, 0, 0.61, 0, 0, 0, 0.61, 0, 0, 0)
+script = ExtResource("1_i1ew7")
+SPEED = 15.0
+
+[node name="Skins" type="Node3D" parent="." unique_id=1093531246]
+
+[node name="Sled" type="Node3D" parent="Skins" unique_id=638375709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07356551, 0)
+
+[node name="default" parent="Skins/Sled" unique_id=1032571508 instance=ExtResource("4_e0r74")]
+
+[node name="PlayerSkins" type="Node3D" parent="Skins" unique_id=527230982]
+
+[node name="sleddingkid" parent="Skins/PlayerSkins" unique_id=362362144 instance=ExtResource("2_h3mv7")]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1.0000001, 0, 0, 0)
+visible = false
+
+[node name="toddle" parent="Skins/PlayerSkins" unique_id=2124288128 instance=ExtResource("2_skhj4")]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, 0, 0)
+visible = false
+
+[node name="kiwi" parent="Skins/PlayerSkins" unique_id=510993888 instance=ExtResource("2_1qpys")]
+transform = Transform3D(0.39500004, 0, 0, 0, 0.39500004, 0, 0, 0, 0.39500004, 0, 0, 0)
+visible = false
+
+[node name="shoe" parent="Skins/PlayerSkins" unique_id=2073657247 instance=ExtResource("3_id0qi")]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0)
+visible = false
+
+[node name="captpaw" parent="Skins/PlayerSkins" unique_id=1377633353 instance=ExtResource("4_h3mv7")]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0)
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=12208939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11762023, 0.7926039, 0)
+shape = SubResource("SphereShape3D_fbnhs")
+debug_color = Color(0.7, 0, 0.011666489, 0.41960785)
+
+[node name="Explosion2" type="AudioStreamPlayer3D" parent="." unique_id=1167989313]
+stream = ExtResource("6_e0r74")
+
+[node name="Anim" type="AnimationPlayer" parent="." unique_id=1988462407]
+libraries/ = SubResource("AnimationLibrary_o5yvi")
+playback_default_blend_time = 0.4
+
+[node name="Slide" type="GPUParticles3D" parent="." unique_id=481419205]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, -1.0794706, -0.09674007, 0)
+speed_scale = 2.0
+process_material = SubResource("ParticleProcessMaterial_nnt18")
+draw_pass_1 = SubResource("SphereMesh_rfjv2")
+
+[node name="Explosion" type="GPUParticles3D" parent="." unique_id=1925794688]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0.22150533, 0.5048053, 0)
+emitting = false
+amount = 32
+one_shot = true
+speed_scale = 2.0
+process_material = SubResource("ParticleProcessMaterial_1phco")
+draw_pass_1 = SubResource("SphereMesh_nnt18")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1452443308]
+transform = Transform3D(1.6393443, 0, 0, 0, 1.6393443, 0, 0, 0, 1.6393443, -0.8568295, 0, 0)
+stream = ExtResource("7_id0qi")
+volume_db = -5.0
+autoplay = true

@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://u24x737q38hr"]
+
+[ext_resource type="PackedScene" uid="uid://bt2nlx3w5y05w" path="res://Assets/Models/log.blend" id="1_eaoiu"]
+[ext_resource type="Shader" uid="uid://b8j6dx6iu0oef" path="res://Shaders/outline.gdshader" id="2_hhxy4"]
+[ext_resource type="Script" uid="uid://bqw40x6ifbgju" path="res://Scripts/Classes/obstacle.gd" id="2_kh7xd"]
+[ext_resource type="Shader" uid="uid://cvt488pibkb7o" path="res://Shaders/cel.gdshader" id="3_kh7xd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nb4ap"]
+render_priority = 0
+shader = ExtResource("2_hhxy4")
+shader_parameter/outline_color = Color(0.05, 0.0185, 0.035299998, 1)
+shader_parameter/outline_width = 0.10000000475
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u0n40"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_nb4ap")
+shader = ExtResource("3_kh7xd")
+shader_parameter/albedo_color = Color(0.33, 0.14850003, 0, 1)
+shader_parameter/use_stepped = true
+shader_parameter/steps = 2.0
+shader_parameter/step_smoothness = 0.0
+shader_parameter/shadow_tint = Color(0.15103002, 0.002199998, 0.22, 1)
+shader_parameter/shadow_tint_amount = 0.4
+shader_parameter/specular = 0.0
+shader_parameter/normal_strength = 0.0
+shader_parameter/use_rim = true
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/rim_amount = 25.55
+shader_parameter/rim_smoothness = 0.0
+shader_parameter/rim_mask_shadow = 0.0
+shader_parameter/rim_blend = 0.30000000447036
+shader_parameter/use_pattern = false
+shader_parameter/pattern_uv_mode = 2
+shader_parameter/pattern_tiling = 32.0
+shader_parameter/pattern_amount = 0.5
+shader_parameter/pattern_smoothness = 0.5
+shader_parameter/pattern_blend = 0.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3oskn"]
+render_priority = 0
+shader = ExtResource("2_hhxy4")
+shader_parameter/outline_color = Color(0.05, 0.0185, 0.035299998, 1)
+shader_parameter/outline_width = 0.10000000475
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hhxy4"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_3oskn")
+shader = ExtResource("3_kh7xd")
+shader_parameter/albedo_color = Color(1, 0.71950006, 0.49, 1)
+shader_parameter/use_stepped = true
+shader_parameter/steps = 2.0
+shader_parameter/step_smoothness = 0.0
+shader_parameter/shadow_tint = Color(0.15103002, 0.002199998, 0.22, 1)
+shader_parameter/shadow_tint_amount = 0.4
+shader_parameter/specular = 0.0
+shader_parameter/normal_strength = 0.0
+shader_parameter/use_rim = true
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/rim_amount = 25.55
+shader_parameter/rim_smoothness = 0.0
+shader_parameter/rim_mask_shadow = 0.0
+shader_parameter/rim_blend = 0.30000000447036
+shader_parameter/use_pattern = false
+shader_parameter/pattern_uv_mode = 2
+shader_parameter/pattern_tiling = 32.0
+shader_parameter/pattern_amount = 0.5
+shader_parameter/pattern_smoothness = 0.5
+shader_parameter/pattern_blend = 0.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kh7xd"]
+size = Vector3(5.4628906, 1, 1)
+
+[node name="log" unique_id=1237714031 instance=ExtResource("1_eaoiu")]
+transform = Transform3D(0.38, 0, 0, 0, 0.38, 0, 0, 0, 0.38, 0, 0, 0)
+script = ExtResource("2_kh7xd")
+RANDOM_ROTATION = true
+RANDOM_SCALE = true
+DIRECTION = 0
+
+[node name="Cylinder" parent="." index="0" unique_id=192222367]
+transform = Transform3D(0, 2.8561242, 0, -0.4506225, 0, 0, 0, 0, 0.4506225, 0, 0.5785028, 0)
+surface_material_override/0 = SubResource("ShaderMaterial_u0n40")
+
+[node name="Cylinder_001" parent="." index="1" unique_id=174066542]
+transform = Transform3D(0, 2.8561242, 0, -0.4506225, 0, 0, 0, 0, 0.4506225, 0, 0.5785028, 0)
+surface_material_override/0 = SubResource("ShaderMaterial_hhxy4")
+
+[node name="Area3D" type="Area3D" parent="." index="2" unique_id=708039814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51135576, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=156120351]
+shape = SubResource("BoxShape3D_kh7xd")

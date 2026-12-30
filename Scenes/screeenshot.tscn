@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bsfswl3kaqu0w"]
+
+[ext_resource type="PackedScene" uid="uid://dgf7niqlcw26y" path="res://Resources/player.tscn" id="1_qtlcb"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qmjhl"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ppnv5"]
+sky_material = SubResource("ProceduralSkyMaterial_qmjhl")
+
+[sub_resource type="Environment" id="Environment_qrxvc"]
+background_mode = 1
+background_color = Color(1, 1, 1, 1)
+sky = SubResource("Sky_ppnv5")
+glow_enabled = true
+
+[node name="Screeenshot" type="Node3D" unique_id=1116575294]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=442351324]
+environment = SubResource("Environment_qrxvc")
+
+[node name="Player" parent="." unique_id=1235041936 instance=ExtResource("1_qtlcb")]

@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://br1kn5fnxm5kw"]
+
+[ext_resource type="PackedScene" uid="uid://dij0eeqn1so0d" path="res://Assets/Models/coin.blend" id="1_vgrny"]
+[ext_resource type="Script" uid="uid://bvnd1navhw4ol" path="res://Scripts/Classes/Obstacles/coin.gd" id="2_06pnw"]
+[ext_resource type="AudioStream" uid="uid://dstcko8nh7qkt" path="res://Assets/Audio/SFX/coin.mp3" id="3_06pnw"]
+[ext_resource type="Shader" uid="uid://b8j6dx6iu0oef" path="res://Shaders/outline.gdshader" id="3_nng1r"]
+[ext_resource type="Shader" uid="uid://cvt488pibkb7o" path="res://Shaders/cel.gdshader" id="4_kwgsk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6os2a"]
+render_priority = 0
+shader = ExtResource("3_nng1r")
+shader_parameter/outline_color = Color(0.16, 0.092800006, 0.0592, 1)
+shader_parameter/outline_width = 0.10000000475
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vvt3j"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_6os2a")
+shader = ExtResource("4_kwgsk")
+shader_parameter/albedo_color = Color(1, 0.73333335, 0, 1)
+shader_parameter/use_stepped = true
+shader_parameter/steps = 2.0
+shader_parameter/step_smoothness = 0.0
+shader_parameter/shadow_tint = Color(0.15103002, 0.002199998, 0.22, 1)
+shader_parameter/shadow_tint_amount = 0.4
+shader_parameter/specular = 0.0
+shader_parameter/normal_strength = 0.0
+shader_parameter/use_rim = true
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/rim_amount = 25.55
+shader_parameter/rim_smoothness = 0.0
+shader_parameter/rim_mask_shadow = 0.0
+shader_parameter/rim_blend = 0.30000000447036
+shader_parameter/use_pattern = false
+shader_parameter/pattern_uv_mode = 2
+shader_parameter/pattern_tiling = 32.0
+shader_parameter/pattern_amount = 0.5
+shader_parameter/pattern_smoothness = 0.5
+shader_parameter/pattern_blend = 0.2
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ewbju"]
+radius = 1.791842
+
+[sub_resource type="Animation" id="Animation_vgrny"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cylinder:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 0.23813319, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_06pnw"]
+resource_name = "touch"
+length = 0.55
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cylinder:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.17075509, 0.17075509),
+"update": 0,
+"values": [Vector3(1, 0.23813319, 1), Vector3(-0.035, -0.007, -0.035)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nng1r"]
+_data = {
+&"RESET": SubResource("Animation_vgrny"),
+&"touch": SubResource("Animation_06pnw")
+}
+
+[node name="coin" unique_id=1888935639 instance=ExtResource("1_vgrny")]
+transform = Transform3D(0.61, 0, 0, 0, 0.61, 0, 0, 0, 0.61, 0, 0, 0)
+script = ExtResource("2_06pnw")
+DIRECTION = 0
+
+[node name="Coin" type="AudioStreamPlayer3D" parent="." index="0" unique_id=1735812114]
+stream = ExtResource("3_06pnw")
+volume_db = 2.0
+
+[node name="Cylinder" parent="." index="1" unique_id=932033143]
+transform = Transform3D(-4.371139e-08, 0.23813319, 0, -1, -1.0409132e-08, 0, 0, 0, 1, 0, 1.3035076, 0)
+surface_material_override/0 = SubResource("ShaderMaterial_vvt3j")
+
+[node name="Area3D" type="Area3D" parent="." index="2" unique_id=1165086936]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 1.2972623, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=12585341]
+shape = SubResource("SphereShape3D_ewbju")
+
+[node name="Anim" type="AnimationPlayer" parent="." index="3" unique_id=1139421572]
+libraries/ = SubResource("AnimationLibrary_nng1r")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

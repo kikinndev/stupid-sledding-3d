@@ -1,0 +1,429 @@
+[gd_scene format=3 uid="uid://bldsescgevkv6"]
+
+[ext_resource type="Shader" uid="uid://cvt488pibkb7o" path="res://Shaders/cel.gdshader" id="1_ebmjs"]
+[ext_resource type="Script" uid="uid://cyqp0bfwktnl4" path="res://Scripts/Classes/game.gd" id="1_h4fw4"]
+[ext_resource type="Script" uid="uid://byvgmlq8kbl3s" path="res://Scripts/Classes/obstacle_data.gd" id="2_rfjv2"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_3dryh"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_1l0tm"]
+[ext_resource type="PackedScene" uid="uid://cg0bnip3wdp75" path="res://Resources/jumppad.tscn" id="4_1phco"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_wowpa"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="5_v158k"]
+[ext_resource type="PackedScene" uid="uid://bt2nlx3w5y05w" path="res://Assets/Models/log.blend" id="6_nnt18"]
+[ext_resource type="Script" uid="uid://bqw40x6ifbgju" path="res://Scripts/Classes/obstacle.gd" id="7_ewbju"]
+[ext_resource type="PackedScene" uid="uid://dgf7niqlcw26y" path="res://Resources/player.tscn" id="7_o5yvi"]
+[ext_resource type="Shader" uid="uid://b8j6dx6iu0oef" path="res://Shaders/outline.gdshader" id="10_1phco"]
+[ext_resource type="PackedScene" uid="uid://br1kn5fnxm5kw" path="res://Resources/coin.tscn" id="10_ewbju"]
+[ext_resource type="PackedScene" uid="uid://xh5y76tnxxu4" path="res://Resources/tree.tscn" id="10_ldgsr"]
+[ext_resource type="AudioStream" uid="uid://cvl07x1gtdapf" path="res://Assets/Audio/Music/raspberry_jam.ogg" id="11_85qyi"]
+[ext_resource type="FontFile" uid="uid://451gfgng75sr" path="res://Assets/Fonts/SleddingFont.ttf" id="11_o5yvi"]
+[ext_resource type="PackedScene" uid="uid://d3os1gjmevxqn" path="res://Resources/rock.tscn" id="11_rku1e"]
+[ext_resource type="AudioStream" uid="uid://60v42cej35ng" path="res://Assets/Audio/SFX/ambience.mp3" id="12_iivbl"]
+[ext_resource type="Shader" uid="uid://b8vgrcjajcyul" path="res://Shaders/snow.gdshader" id="12_rfjv2"]
+
+[sub_resource type="Resource" id="Resource_o5yvi"]
+script = ExtResource("2_rfjv2")
+scene = ExtResource("10_ldgsr")
+chance = 65
+metadata/_custom_type_script = "uid://byvgmlq8kbl3s"
+
+[sub_resource type="Resource" id="Resource_rku1e"]
+script = ExtResource("2_rfjv2")
+scene = ExtResource("4_1phco")
+chance = 10
+metadata/_custom_type_script = "uid://byvgmlq8kbl3s"
+
+[sub_resource type="Resource" id="Resource_85qyi"]
+script = ExtResource("2_rfjv2")
+scene = ExtResource("11_rku1e")
+chance = 25
+min_score = 5000
+metadata/_custom_type_script = "uid://byvgmlq8kbl3s"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nb4ap"]
+render_priority = 0
+shader = ExtResource("10_1phco")
+shader_parameter/outline_color = Color(0.05, 0.0185, 0.035299998, 1)
+shader_parameter/outline_width = 0.10000000475
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u0n40"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_nb4ap")
+shader = ExtResource("1_ebmjs")
+shader_parameter/albedo_color = Color(0.33, 0.14850003, 0, 1)
+shader_parameter/use_stepped = true
+shader_parameter/steps = 2.0
+shader_parameter/step_smoothness = 0.0
+shader_parameter/shadow_tint = Color(0.15103002, 0.002199998, 0.22, 1)
+shader_parameter/shadow_tint_amount = 0.4
+shader_parameter/specular = 0.0
+shader_parameter/normal_strength = 0.0
+shader_parameter/use_rim = true
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/rim_amount = 25.55
+shader_parameter/rim_smoothness = 0.0
+shader_parameter/rim_mask_shadow = 0.0
+shader_parameter/rim_blend = 0.30000000447036
+shader_parameter/use_pattern = false
+shader_parameter/pattern_uv_mode = 2
+shader_parameter/pattern_tiling = 32.0
+shader_parameter/pattern_amount = 0.5
+shader_parameter/pattern_smoothness = 0.5
+shader_parameter/pattern_blend = 0.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3oskn"]
+render_priority = 0
+shader = ExtResource("10_1phco")
+shader_parameter/outline_color = Color(0.05, 0.0185, 0.035299998, 1)
+shader_parameter/outline_width = 0.10000000475
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hhxy4"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_3oskn")
+shader = ExtResource("1_ebmjs")
+shader_parameter/albedo_color = Color(1, 0.71950006, 0.49, 1)
+shader_parameter/use_stepped = true
+shader_parameter/steps = 2.0
+shader_parameter/step_smoothness = 0.0
+shader_parameter/shadow_tint = Color(0.15103002, 0.002199998, 0.22, 1)
+shader_parameter/shadow_tint_amount = 0.4
+shader_parameter/specular = 0.0
+shader_parameter/normal_strength = 0.0
+shader_parameter/use_rim = true
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/rim_amount = 25.55
+shader_parameter/rim_smoothness = 0.0
+shader_parameter/rim_mask_shadow = 0.0
+shader_parameter/rim_blend = 0.30000000447036
+shader_parameter/use_pattern = false
+shader_parameter/pattern_uv_mode = 2
+shader_parameter/pattern_tiling = 32.0
+shader_parameter/pattern_amount = 0.5
+shader_parameter/pattern_smoothness = 0.5
+shader_parameter/pattern_blend = 0.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kh7xd"]
+size = Vector3(5.4628906, 1, 1)
+
+[sub_resource type="PackedScene" id="PackedScene_iivbl"]
+_bundled = {
+"base_scene": 0,
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"id_paths": [PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array()],
+"names": PackedStringArray("log", "transform", "script", "RANDOM_ROTATION", "RANDOM_SCALE", "DIRECTION", "Cylinder", "transform", "surface_material_override/0", "Cylinder_001", "transform", "surface_material_override/0", "Area3D", "Area3D", "transform", "CollisionShape3D", "CollisionShape3D", "shape"),
+"node_count": 5,
+"node_ids": PackedInt32Array(1237714031, 192222367, 174066542, 708039814, 156120351),
+"node_paths": [NodePath("."), NodePath("."), NodePath("."), NodePath("./Area3D")],
+"nodes": PackedInt32Array(-1, -1, 2147483647, 0, -1, 5, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 0, 1073741824, -1, 2147483647, 262150, -1, 2, 7, 6, 8, 7, 0, 1073741825, -1, 2147483647, 524297, -1, 2, 10, 8, 11, 9, 0, 1073741826, 0, 13, 786444, -1, 1, 14, 10, 0, 1073741827, 0, 16, 262159, -1, 1, 17, 11, 0),
+"variants": [ExtResource("6_nnt18"), Transform3D(0.38, 0, 0, 0, 0.38, 0, 0, 0, 0.38, 0, 0, 0), ExtResource("7_ewbju"), true, true, 0, Transform3D(0, 2.8561242, 0, -0.4506225, 0, 0, 0, 0, 0.4506225, 0, 0.5785028, 0), SubResource("ShaderMaterial_u0n40"), Transform3D(0, 2.8561242, 0, -0.4506225, 0, 0, 0, 0, 0.4506225, 0, 0.5785028, 0), SubResource("ShaderMaterial_hhxy4"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51135576, 0), SubResource("BoxShape3D_kh7xd")],
+"version": 3
+}
+
+[sub_resource type="Resource" id="Resource_7nbq1"]
+script = ExtResource("2_rfjv2")
+scene = SubResource("PackedScene_iivbl")
+chance = 5
+min_score = 20000
+metadata/_custom_type_script = "uid://byvgmlq8kbl3s"
+
+[sub_resource type="Resource" id="Resource_vgrny"]
+script = ExtResource("2_rfjv2")
+scene = ExtResource("10_ewbju")
+chance = 15
+metadata/_custom_type_script = "uid://byvgmlq8kbl3s"
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qxrlw"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_iivbl"]
+sky_material = SubResource("ProceduralSkyMaterial_qxrlw")
+
+[sub_resource type="Environment" id="Environment_3dryh"]
+background_mode = 1
+background_color = Color(1, 1, 1, 1)
+sky = SubResource("Sky_iivbl")
+ambient_light_source = 2
+ambient_light_color = Color(0.76171875, 0.76171875, 0.76171875, 1)
+fog_enabled = true
+fog_light_color = Color(0.29140002, 0.8427101, 0.94, 1)
+fog_density = 0.0382
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0w02t"]
+render_priority = 0
+shader = ExtResource("1_ebmjs")
+shader_parameter/albedo_color = Color(0.9306, 0.99, 0.98010004, 1)
+shader_parameter/use_stepped = true
+shader_parameter/steps = 3.0
+shader_parameter/step_smoothness = 0.3
+shader_parameter/shadow_tint = Color(0, 0, 0, 1)
+shader_parameter/shadow_tint_amount = 0.4
+shader_parameter/specular = 0.0
+shader_parameter/normal_strength = 0.0
+shader_parameter/use_rim = true
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/rim_amount = 1.2
+shader_parameter/rim_smoothness = 0.2
+shader_parameter/rim_mask_shadow = 1.0
+shader_parameter/rim_blend = 1.0
+shader_parameter/use_pattern = true
+shader_parameter/pattern_uv_mode = 2
+shader_parameter/pattern_tiling = 32.0
+shader_parameter/pattern_amount = 0.5
+shader_parameter/pattern_smoothness = 0.5
+shader_parameter/pattern_blend = 0.2
+
+[sub_resource type="Resource" id="Resource_ldgsr"]
+script = ExtResource("4_1l0tm")
+
+[sub_resource type="Resource" id="Resource_nb51f"]
+script = ExtResource("5_v158k")
+fov = 85.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rfjv2"]
+shader = ExtResource("12_rfjv2")
+shader_parameter/count = 150
+shader_parameter/slant = -0.03499999840262001
+shader_parameter/speed = 4.618000171855
+shader_parameter/blur = 0.00350000016625
+shader_parameter/colour = Color(1, 1, 1, 1)
+shader_parameter/size = Vector2(0.025, 0.045)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rfjv2"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0)
+
+[node name="Level1" type="Node3D" unique_id=1709446864]
+script = ExtResource("1_h4fw4")
+OBSTACLE_RESOURCES = Dictionary[String, ExtResource("2_rfjv2")]({
+"coin": SubResource("Resource_vgrny"),
+"jumppad": SubResource("Resource_rku1e"),
+"log": SubResource("Resource_7nbq1"),
+"rock": SubResource("Resource_85qyi"),
+"tree": SubResource("Resource_o5yvi")
+})
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1539913032]
+stream = ExtResource("11_85qyi")
+volume_db = -10.0
+autoplay = true
+
+[node name="Ambience" type="AudioStreamPlayer" parent="." unique_id=1051594283]
+stream = ExtResource("12_iivbl")
+volume_db = -10.0
+autoplay = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1114796726]
+environment = SubResource("Environment_3dryh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=718263012]
+transform = Transform3D(-0.8922042, -0.3186099, 0.320093, -0.056699686, 0.78215873, 0.6204941, -0.44805908, 0.5354583, -0.71591043, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1622401404]
+use_collision = true
+size = Vector3(100, 0.115, 100)
+material = SubResource("ShaderMaterial_0w02t")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=196070211]
+physics_interpolation_mode = 2
+transform = Transform3D(0, -0.85939336, 0.51129323, 0, 0.5112924, 0.8593947, -0.9998928, 0, 0, 10.88, 7.852028, 0)
+top_level = true
+fov = 85.0
+
+[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=138997290]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("3_3dryh")
+interpolation_mode = 2
+
+[node name="PhantomCamera3D" type="Node3D" parent="." unique_id=1423863316]
+transform = Transform3D(0, -0.85939336, 0.51129323, 0, 0.5112924, 0.8593947, -0.9998928, 0, 0, 10.88, 7.852028, 0)
+script = ExtResource("4_wowpa")
+tween_resource = SubResource("Resource_ldgsr")
+camera_3d_resource = SubResource("Resource_nb51f")
+follow_offset = Vector3(10.88, 7.545, 0)
+look_at_offset = Vector3(0, -12.14, 0)
+look_at_lookahead = true
+
+[node name="Player" parent="." unique_id=1235041936 instance=ExtResource("7_o5yvi")]
+transform = Transform3D(0.61, 0, 0, 0, 0.61, 0, 0, 0, 0.61, -1.2958966, 0.307, 0)
+
+[node name="Default" type="Node3D" parent="." unique_id=229204848]
+
+[node name="tree" parent="Default" unique_id=1985729528 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(0.9102564, 0, 0, 0, 0.9102564, 0, 0, 0, 0.9102564, -6.9578123, -0.3199039, 9.878494)
+
+[node name="tree2" parent="Default" unique_id=1817685318 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(0.9102564, 0, 0, 0, 0.9102564, 0, 0, 0, 0.9102564, -4.0049458, -0.3199039, -8.832555)
+
+[node name="tree3" parent="Default" unique_id=438508150 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(0.9102564, 0, 0, 0, 0.9102564, 0, 0, 0, 0.9102564, -10.695999, -0.3199039, 3.6389725)
+
+[node name="tree4" parent="Default" unique_id=1953934052 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(0.9102564, 0, 0, 0, 0.9102564, 0, 0, 0, 0.9102564, -5.6065745, -0.3199039, -2.4774168)
+
+[node name="tree5" parent="Default" unique_id=1186282100 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(0.9102564, 0, 0, 0, 0.9102564, 0, 0, 0, 0.9102564, -6.9323654, -0.3199039, -5.130102)
+
+[node name="tree6" parent="Default" unique_id=761190851 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(0.9102564, 0, 0, 0, 0.9102564, 0, 0, 0, 0.9102564, -9.2270355, -0.3199039, 11.564874)
+
+[node name="tree7" parent="Default" unique_id=669604400 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(-0.9102564, 0, -7.957714e-08, 0, 0.9102564, 0, 7.957714e-08, 0, -0.9102564, -15.305207, -0.3199039, -6.9977384)
+
+[node name="tree8" parent="Default" unique_id=1968890089 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(-0.9102564, 0, -7.957714e-08, 0, 0.9102564, 0, 7.957714e-08, 0, -0.9102564, -18.258072, -0.3199039, 11.71331)
+
+[node name="tree13" parent="Default" unique_id=1668270837 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(0.9102564, 0, 0, 0, 0.9102564, 0, 0, 0, 0.9102564, -5.6065745, -0.3199039, 21.941576)
+
+[node name="tree14" parent="Default" unique_id=1214849022 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(0.9102564, 0, 0, 0, 0.9102564, 0, 0, 0, 0.9102564, -6.9323654, -0.3199039, 19.28889)
+
+[node name="tree23" parent="Default" unique_id=491498957 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(0.9102564, 0, 0, 0, 0.9102564, 0, 0, 0, 0.9102564, 14.271416, -0.3199039, 8.650085)
+
+[node name="tree24" parent="Default" unique_id=1874806899 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(0.9102564, 0, 0, 0, 0.9102564, 0, 0, 0, 0.9102564, 11.976746, -0.3199039, 25.345062)
+
+[node name="tree25" parent="Default" unique_id=154630509 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(-0.9102564, 0, -7.957714e-08, 0, 0.9102564, 0, 7.957714e-08, 0, -0.9102564, 5.898574, -0.3199039, 6.7824492)
+
+[node name="tree26" parent="Default" unique_id=181401837 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(-0.9102564, 0, -7.957714e-08, 0, 0.9102564, 0, 7.957714e-08, 0, -0.9102564, 2.9457092, -0.3199039, 25.493498)
+
+[node name="tree27" parent="Default" unique_id=1529046420 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(0.9102564, 0, 0, 0, 0.9102564, 0, 0, 0, 0.9102564, 15.597206, -0.3199039, 35.721764)
+
+[node name="tree28" parent="Default" unique_id=257901991 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(0.9102564, 0, 0, 0, 0.9102564, 0, 0, 0, 0.9102564, 14.271416, -0.3199039, 33.069077)
+
+[node name="tree29" parent="Default" unique_id=334056609 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(0.9102564, 0, 0, 0, 0.9102564, 0, 0, 0, 0.9102564, 6.331856, -0.3199039, -30.13519)
+
+[node name="tree30" parent="Default" unique_id=1093758900 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(0.9102564, 0, 0, 0, 0.9102564, 0, 0, 0, 0.9102564, 4.0371857, -0.3199039, -13.440212)
+
+[node name="tree31" parent="Default" unique_id=1268836103 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(-0.9102564, 0, -7.957714e-08, 0, 0.9102564, 0, 7.957714e-08, 0, -0.9102564, -2.040986, -0.3199039, -32.002827)
+
+[node name="tree32" parent="Default" unique_id=1183513101 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(-0.9102564, 0, -7.957714e-08, 0, 0.9102564, 0, 7.957714e-08, 0, -0.9102564, -4.9938507, -0.3199039, -13.291777)
+
+[node name="tree33" parent="Default" unique_id=2141182584 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(0.9102564, 0, 0, 0, 0.9102564, 0, 0, 0, 0.9102564, 7.657646, -0.3199039, -3.063511)
+
+[node name="tree34" parent="Default" unique_id=2090385032 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(0.9102564, 0, 0, 0, 0.9102564, 0, 0, 0, 0.9102564, 6.331856, -0.3199039, -5.716198)
+
+[node name="tree15" parent="Default" unique_id=1007400415 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(0.9102564, 0, 0, 0, 0.9102564, 0, 0, 0, 0.9102564, -9.2270355, -0.3199039, 35.983868)
+
+[node name="tree16" parent="Default" unique_id=1649412148 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(-0.9102564, 0, -7.957714e-08, 0, 0.9102564, 0, 7.957714e-08, 0, -0.9102564, -15.305207, -0.3199039, 17.421255)
+
+[node name="tree17" parent="Default" unique_id=1432552124 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(-0.9102564, 0, -7.957714e-08, 0, 0.9102564, 0, 7.957714e-08, 0, -0.9102564, -18.258072, -0.3199039, 36.1323)
+
+[node name="tree18" parent="Default" unique_id=684412229 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(-0.87924016, 0, -0.23559171, 0, 0.9102564, 0, 0.23559171, 0, -0.87924016, -15.2489605, -0.3199039, -21.643538)
+
+[node name="tree19" parent="Default" unique_id=158094601 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(-0.87924016, 0, -0.23559171, 0, 0.9102564, 0, 0.23559171, 0, -0.87924016, -13.281779, -0.3199039, -19.424377)
+
+[node name="tree20" parent="Default" unique_id=865378257 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(-0.87924016, 0, -0.23559171, 0, 0.9102564, 0, 0.23559171, 0, -0.87924016, -15.386276, -0.3199039, -36.144394)
+
+[node name="tree21" parent="Default" unique_id=1763028282 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(0.87924016, 0, 0.23559178, 0, 0.9102564, 0, -0.23559178, 0, 0.87924016, -4.7108555, -0.3199039, -19.787434)
+
+[node name="tree22" parent="Default" unique_id=686651547 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(0.87924016, 0, 0.23559178, 0, 0.9102564, 0, -0.23559178, 0, 0.87924016, -6.701383, -0.3199039, -38.625175)
+
+[node name="tree9" parent="Default" unique_id=109871323 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(-0.9102564, 0, -7.957714e-08, 0, 0.9102564, 0, 7.957714e-08, 0, -0.9102564, -11.56702, -0.3199039, -0.75821733)
+
+[node name="tree10" parent="Default" unique_id=637309110 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(-0.9102564, 0, -7.957714e-08, 0, 0.9102564, 0, 7.957714e-08, 0, -0.9102564, -16.656445, -0.3199039, 5.3581724)
+
+[node name="tree11" parent="Default" unique_id=691984458 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(-0.9102564, 0, -7.957714e-08, 0, 0.9102564, 0, 7.957714e-08, 0, -0.9102564, -15.330653, -0.3199039, 8.010858)
+
+[node name="tree12" parent="Default" unique_id=2146698325 instance=ExtResource("10_ldgsr")]
+transform = Transform3D(-0.9102564, 0, -7.957714e-08, 0, 0.9102564, 0, 7.957714e-08, 0, -0.9102564, -13.035985, -0.3199039, -8.684118)
+
+[node name="rock" parent="Default" unique_id=2107450909 instance=ExtResource("11_rku1e")]
+transform = Transform3D(0.605, 0, 0, 0, 0.605, 0, 0, 0, 0.605, 1.7133188, 0, 13.419193)
+
+[node name="rock2" parent="Default" unique_id=413772125 instance=ExtResource("11_rku1e")]
+transform = Transform3D(0.605, 0, 0, 0, 0.605, 0, 0, 0, 0.605, 0.33469963, 0, -12.0475235)
+
+[node name="rock3" parent="Default" unique_id=2060813613 instance=ExtResource("11_rku1e")]
+transform = Transform3D(0.605, 0, 0, 0, 0.605, 0, 0, 0, 0.605, -10.046207, 0, -4.210506)
+
+[node name="rock4" parent="Default" unique_id=1706007758 instance=ExtResource("11_rku1e")]
+transform = Transform3D(0.605, 0, 0, 0, 0.605, 0, 0, 0, 0.605, -8.225706, 0, 14.70697)
+
+[node name="rock5" parent="Default" unique_id=1491729974 instance=ExtResource("11_rku1e")]
+transform = Transform3D(0.605, 0, 0, 0, 0.605, 0, 0, 0, 0.605, 9.201521, 0, 10.387537)
+
+[node name="rock6" parent="Default" unique_id=215963629 instance=ExtResource("11_rku1e")]
+transform = Transform3D(0.605, 0, 0, 0, 0.605, 0, 0, 0, 0.605, -2.038931, 0, -4.558217)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1669367009]
+
+[node name="Snow" type="ColorRect" parent="UI" unique_id=1326942182]
+material = SubResource("ShaderMaterial_rfjv2")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Score" type="RichTextLabel" parent="UI" unique_id=1092924134]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 7.0
+offset_bottom = 45.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 33
+theme_override_constants/outline_size = 14
+theme_override_fonts/normal_font = ExtResource("11_o5yvi")
+bbcode_enabled = true
+text = "SCORE: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Coin" type="RichTextLabel" parent="UI" unique_id=1520418400]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 26.0
+offset_bottom = 64.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(1, 0.8591322, 0.3309927, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 11
+theme_override_fonts/normal_font = ExtResource("11_o5yvi")
+theme_override_font_sizes/normal_font_size = 11
+bbcode_enabled = true
+text = "- COINS: 0-"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1860150178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5842285, 8.755251)
+use_collision = true
+size = Vector3(48.966, 1000000, 1)
+material = SubResource("StandardMaterial3D_rfjv2")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1614404005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5842285, -8.418102)
+use_collision = true
+size = Vector3(48.966, 1000000, 1)
+material = SubResource("StandardMaterial3D_rfjv2")

@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://d3os1gjmevxqn"]
+
+[ext_resource type="PackedScene" uid="uid://drm36vbdlju4t" path="res://Assets/Models/rock.blend" id="1_2dq1g"]
+[ext_resource type="Script" uid="uid://bqw40x6ifbgju" path="res://Scripts/Classes/obstacle.gd" id="2_aco6l"]
+[ext_resource type="Shader" uid="uid://b8j6dx6iu0oef" path="res://Shaders/outline.gdshader" id="3_ka3fx"]
+[ext_resource type="Shader" uid="uid://cvt488pibkb7o" path="res://Shaders/cel.gdshader" id="4_5mbd2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m2c3b"]
+render_priority = 0
+shader = ExtResource("3_ka3fx")
+shader_parameter/outline_color = Color(0.037, 0.06744999, 0.1, 1)
+shader_parameter/outline_width = 0.10000000475
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y11dr"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_m2c3b")
+shader = ExtResource("4_5mbd2")
+shader_parameter/albedo_color = Color(0.51953125, 0.51953125, 0.51953125, 1)
+shader_parameter/use_stepped = true
+shader_parameter/steps = 2.0
+shader_parameter/step_smoothness = 0.0
+shader_parameter/shadow_tint = Color(0.57, 0.85666656, 1, 1)
+shader_parameter/shadow_tint_amount = 0.4
+shader_parameter/specular = 0.0
+shader_parameter/normal_strength = 0.0
+shader_parameter/use_rim = true
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/rim_amount = 25.55
+shader_parameter/rim_smoothness = 0.0
+shader_parameter/rim_mask_shadow = 0.0
+shader_parameter/rim_blend = 0.30000000447036
+shader_parameter/use_pattern = false
+shader_parameter/pattern_uv_mode = 2
+shader_parameter/pattern_tiling = 32.0
+shader_parameter/pattern_amount = 0.5
+shader_parameter/pattern_smoothness = 0.5
+shader_parameter/pattern_blend = 0.2
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_rku1e"]
+radius = 0.7810074
+
+[node name="rock" unique_id=2107450909 instance=ExtResource("1_2dq1g")]
+transform = Transform3D(0.605, 0, 0, 0, 0.605, 0, 0, 0, 0.605, 0, 0, 0)
+script = ExtResource("2_aco6l")
+RANDOM_ROTATION = true
+RANDOM_SCALE = true
+DIRECTION = 0
+
+[node name="Icosphere" parent="." index="0" unique_id=250304376]
+surface_material_override/0 = SubResource("ShaderMaterial_y11dr")
+
+[node name="Area3D" type="Area3D" parent="." index="1" unique_id=448717966]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=2088874590]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0.6164168, 0)
+shape = SubResource("SphereShape3D_rku1e")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

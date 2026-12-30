@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://cyh7scnlhidyh"]
+
+[ext_resource type="PackedScene" uid="uid://cfxniu6s2gxgb" path="res://Assets/Models/Skins/kiwi.blend" id="1_itu4d"]
+[ext_resource type="Shader" uid="uid://b8j6dx6iu0oef" path="res://Shaders/outline.gdshader" id="2_iwrr6"]
+[ext_resource type="Shader" uid="uid://cvt488pibkb7o" path="res://Shaders/cel.gdshader" id="3_of00i"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_waj6e"]
+render_priority = 0
+shader = ExtResource("2_iwrr6")
+shader_parameter/outline_color = Color(0.2, 0.06800001, 0.0019999982, 1)
+shader_parameter/outline_width = 0.10000000475
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2wi4y"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_waj6e")
+shader = ExtResource("3_of00i")
+shader_parameter/albedo_color = Color(1, 0.4666667, 0, 1)
+shader_parameter/use_stepped = true
+shader_parameter/steps = 2.0
+shader_parameter/step_smoothness = 0.0
+shader_parameter/shadow_tint = Color(0.15103002, 0.002199998, 0.22, 1)
+shader_parameter/shadow_tint_amount = 0.4
+shader_parameter/specular = 0.0
+shader_parameter/normal_strength = 0.0
+shader_parameter/use_rim = true
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/rim_amount = 25.55
+shader_parameter/rim_smoothness = 0.0
+shader_parameter/rim_mask_shadow = 0.0
+shader_parameter/rim_blend = 0.30000000447036
+shader_parameter/use_pattern = false
+shader_parameter/pattern_uv_mode = 2
+shader_parameter/pattern_tiling = 32.0
+shader_parameter/pattern_amount = 0.5
+shader_parameter/pattern_smoothness = 0.5
+shader_parameter/pattern_blend = 0.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w4xef"]
+render_priority = 0
+shader = ExtResource("2_iwrr6")
+shader_parameter/outline_color = Color(0.12, 0.0444, 0.073379986, 1)
+shader_parameter/outline_width = 0.10000000475
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5evr3"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_w4xef")
+shader = ExtResource("3_of00i")
+shader_parameter/albedo_color = Color(0.6, 0.27000004, 0, 1)
+shader_parameter/use_stepped = true
+shader_parameter/steps = 2.0
+shader_parameter/step_smoothness = 0.0
+shader_parameter/shadow_tint = Color(0.15103002, 0.002199998, 0.22, 1)
+shader_parameter/shadow_tint_amount = 0.4
+shader_parameter/specular = 0.0
+shader_parameter/normal_strength = 0.0
+shader_parameter/use_rim = true
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/rim_amount = 2.105
+shader_parameter/rim_smoothness = 0.0
+shader_parameter/rim_mask_shadow = 0.0
+shader_parameter/rim_blend = 1.0
+shader_parameter/use_pattern = false
+shader_parameter/pattern_uv_mode = 2
+shader_parameter/pattern_tiling = 32.0
+shader_parameter/pattern_amount = 0.5
+shader_parameter/pattern_smoothness = 0.5
+shader_parameter/pattern_blend = 0.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rwr40"]
+render_priority = 0
+shader = ExtResource("2_iwrr6")
+shader_parameter/outline_color = Color(0.037, 0.055900004, 0.1, 1)
+shader_parameter/outline_width = 0.10000000475
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hdfe3"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_rwr40")
+shader = ExtResource("3_of00i")
+shader_parameter/albedo_color = Color(0.115, 0.14183336, 0.23, 1)
+shader_parameter/use_stepped = true
+shader_parameter/steps = 2.0
+shader_parameter/step_smoothness = 0.0
+shader_parameter/shadow_tint = Color(0.15103002, 0.002199998, 0.22, 1)
+shader_parameter/shadow_tint_amount = 0.4
+shader_parameter/specular = 0.0
+shader_parameter/normal_strength = 0.0
+shader_parameter/use_rim = true
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/rim_amount = 25.55
+shader_parameter/rim_smoothness = 0.0
+shader_parameter/rim_mask_shadow = 0.0
+shader_parameter/rim_blend = 0.30000000447036
+shader_parameter/use_pattern = false
+shader_parameter/pattern_uv_mode = 2
+shader_parameter/pattern_tiling = 32.0
+shader_parameter/pattern_amount = 0.5
+shader_parameter/pattern_smoothness = 0.5
+shader_parameter/pattern_blend = 0.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f3xgs"]
+render_priority = 0
+shader = ExtResource("2_iwrr6")
+shader_parameter/outline_color = Color(0.037, 0.055900004, 0.1, 1)
+shader_parameter/outline_width = 0.10000000475
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_po8mi"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_f3xgs")
+shader = ExtResource("3_of00i")
+shader_parameter/albedo_color = Color(0.115, 0.14183336, 0.23, 1)
+shader_parameter/use_stepped = true
+shader_parameter/steps = 2.0
+shader_parameter/step_smoothness = 0.0
+shader_parameter/shadow_tint = Color(0.15103002, 0.002199998, 0.22, 1)
+shader_parameter/shadow_tint_amount = 0.4
+shader_parameter/specular = 0.0
+shader_parameter/normal_strength = 0.0
+shader_parameter/use_rim = true
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/rim_amount = 25.55
+shader_parameter/rim_smoothness = 0.0
+shader_parameter/rim_mask_shadow = 0.0
+shader_parameter/rim_blend = 0.30000000447036
+shader_parameter/use_pattern = false
+shader_parameter/pattern_uv_mode = 2
+shader_parameter/pattern_tiling = 32.0
+shader_parameter/pattern_amount = 0.5
+shader_parameter/pattern_smoothness = 0.5
+shader_parameter/pattern_blend = 0.2
+
+[node name="kiwi" unique_id=510993888 instance=ExtResource("1_itu4d")]
+
+[node name="Cone" parent="." index="0" unique_id=1721058335]
+surface_material_override/0 = SubResource("ShaderMaterial_2wi4y")
+
+[node name="Cylinder" parent="." index="1" unique_id=956542325]
+surface_material_override/0 = SubResource("ShaderMaterial_5evr3")
+
+[node name="Cylinder_001" parent="." index="2" unique_id=692229823]
+surface_material_override/0 = SubResource("ShaderMaterial_hdfe3")
+
+[node name="Quadsphere" parent="." index="3" unique_id=1607532166]
+surface_material_override/0 = SubResource("ShaderMaterial_po8mi")

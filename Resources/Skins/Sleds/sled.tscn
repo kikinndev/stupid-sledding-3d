@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cfwyxj3lkbkoi"]
+
+[ext_resource type="PackedScene" uid="uid://b160w4idywjwk" path="res://Assets/Models/sled.blend" id="1_x3s6n"]
+[ext_resource type="Shader" uid="uid://b8j6dx6iu0oef" path="res://Shaders/outline.gdshader" id="2_vqxt3"]
+[ext_resource type="Shader" uid="uid://cvt488pibkb7o" path="res://Shaders/cel.gdshader" id="3_70hp4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_byrkf"]
+render_priority = 0
+shader = ExtResource("2_vqxt3")
+shader_parameter/outline_color = Color(0.0296, 0.048080005, 0.08, 1)
+shader_parameter/outline_width = 0.10000000475
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a3j5w"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_byrkf")
+shader = ExtResource("3_70hp4")
+shader_parameter/albedo_color = Color(0, 0.37199986, 0.93, 1)
+shader_parameter/use_stepped = true
+shader_parameter/steps = 2.0
+shader_parameter/step_smoothness = 0.0
+shader_parameter/shadow_tint = Color(0.15103002, 0.002199998, 0.22, 1)
+shader_parameter/shadow_tint_amount = 0.4
+shader_parameter/specular = 0.0
+shader_parameter/normal_strength = 0.0
+shader_parameter/use_rim = true
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/rim_amount = 25.55
+shader_parameter/rim_smoothness = 0.0
+shader_parameter/rim_mask_shadow = 0.0
+shader_parameter/rim_blend = 0.30000000447036
+shader_parameter/use_pattern = false
+shader_parameter/pattern_uv_mode = 2
+shader_parameter/pattern_tiling = 32.0
+shader_parameter/pattern_amount = 0.5
+shader_parameter/pattern_smoothness = 0.5
+shader_parameter/pattern_blend = 0.2
+
+[node name="sled" unique_id=1032571508 instance=ExtResource("1_x3s6n")]
+
+[node name="Cube" parent="." index="0" unique_id=2118038263]
+surface_material_override/0 = SubResource("ShaderMaterial_a3j5w")
