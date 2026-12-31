@@ -82,7 +82,7 @@ func die(body) -> void:
 	if check_for_highscore():
 		save_highscore()
 	body.explosion_particle.emitting = true
-	body.get_node("Explosion").play()
+	body.get_node("Explosion2").play()
 	body.IS_ROTATING = true
 	body.IS_FALLING = true
 	body.CAN_MOVE = false

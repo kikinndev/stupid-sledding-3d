@@ -20,23 +20,16 @@
 [ext_resource type="AudioStream" uid="uid://60v42cej35ng" path="res://Assets/Audio/SFX/ambience.mp3" id="12_iivbl"]
 [ext_resource type="Shader" uid="uid://b8vgrcjajcyul" path="res://Shaders/snow.gdshader" id="12_rfjv2"]
 
-[sub_resource type="Resource" id="Resource_o5yvi"]
+[sub_resource type="Resource" id="Resource_vgrny"]
 script = ExtResource("2_rfjv2")
-scene = ExtResource("10_ldgsr")
-chance = 65
+scene = ExtResource("10_ewbju")
+chance = 15
 metadata/_custom_type_script = "uid://byvgmlq8kbl3s"
 
 [sub_resource type="Resource" id="Resource_rku1e"]
 script = ExtResource("2_rfjv2")
 scene = ExtResource("4_1phco")
 chance = 10
-metadata/_custom_type_script = "uid://byvgmlq8kbl3s"
-
-[sub_resource type="Resource" id="Resource_85qyi"]
-script = ExtResource("2_rfjv2")
-scene = ExtResource("11_rku1e")
-chance = 25
-min_score = 5000
 metadata/_custom_type_script = "uid://byvgmlq8kbl3s"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nb4ap"]
@@ -127,10 +120,17 @@ chance = 5
 min_score = 20000
 metadata/_custom_type_script = "uid://byvgmlq8kbl3s"
 
-[sub_resource type="Resource" id="Resource_vgrny"]
+[sub_resource type="Resource" id="Resource_85qyi"]
 script = ExtResource("2_rfjv2")
-scene = ExtResource("10_ewbju")
-chance = 15
+scene = ExtResource("11_rku1e")
+chance = 25
+min_score = 5000
+metadata/_custom_type_script = "uid://byvgmlq8kbl3s"
+
+[sub_resource type="Resource" id="Resource_o5yvi"]
+script = ExtResource("2_rfjv2")
+scene = ExtResource("10_ldgsr")
+chance = 65
 metadata/_custom_type_script = "uid://byvgmlq8kbl3s"
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qxrlw"]
@@ -196,11 +196,6 @@ albedo_color = Color(1, 1, 1, 0)
 
 [node name="Level1" type="Node3D" unique_id=1709446864]
 script = ExtResource("1_h4fw4")
-GAME_RUNNING = null
-GLOBAL_OBSTACLE_SPEED = null
-CAN_SPAWN_OBSTACLES = null
-SHIFT_BOOST = null
-SPAWN_GROUPS = null
 OBSTACLE_RESOURCES = Dictionary[String, ExtResource("2_rfjv2")]({
 "coin": SubResource("Resource_vgrny"),
 "jumppad": SubResource("Resource_rku1e"),
