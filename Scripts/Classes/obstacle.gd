@@ -35,14 +35,4 @@ func _physics_process(delta: float) -> void:
 
 func _on_area_3d_body_entered(body: Node3D) -> void :
 	if body.name == "Player" and SHOULD_DIE and body.CAN_DIE:
-		body.explosion_particle.emitting = true
-		#get_node("/root/Main/Sounds/Explosion").play()
-		body.IS_ROTATING = true
-		body.IS_FALLING = true
-		body.CAN_MOVE = false
-		body.name = "DeadPlayer"
-		Game.instance.CAN_SPAWN_OBSTACLES = false
-		Game.instance.GAME_RUNNING = false
-		#get_node("/root/Main/Sounds/Gameover").play()
-		#anim.play("gameover")
-		get_tree().reload_current_scene()
+		Game.instance.die(body)

@@ -196,6 +196,11 @@ albedo_color = Color(1, 1, 1, 0)
 
 [node name="Level1" type="Node3D" unique_id=1709446864]
 script = ExtResource("1_h4fw4")
+GAME_RUNNING = null
+GLOBAL_OBSTACLE_SPEED = null
+CAN_SPAWN_OBSTACLES = null
+SHIFT_BOOST = null
+SPAWN_GROUPS = null
 OBSTACLE_RESOURCES = Dictionary[String, ExtResource("2_rfjv2")]({
 "coin": SubResource("Resource_vgrny"),
 "jumppad": SubResource("Resource_rku1e"),

@@ -69,6 +69,28 @@ func update_coins(new_coin: int):
 	SaveManager.save_file()
 	coin_label.text = "- COINS: %s -" % new_coin
 
+func save_highscore() -> void:
+	SaveManager.save_data["highscore"] = score
+	SaveManager.save_file()
+
+func check_for_highscore() -> bool:
+	if score > 0 and score >= SaveManager.save_data["highscore"]:
+		return true
+	return false
+
+func die(body) -> void:
+	if check_for_highscore():
+		save_highscore()
+	body.explosion_particle.emitting = true
+	body.get_node("Explosion").play()
+	body.IS_ROTATING = true
+	body.IS_FALLING = true
+	body.CAN_MOVE = false
+	body.name = "DeadPlayer"
+	Game.instance.CAN_SPAWN_OBSTACLES = false
+	Game.instance.GAME_RUNNING = false
+	get_tree().reload_current_scene()
+
 func _physics_process(delta: float) -> void:
 	if GAME_RUNNING:
 		update_score(score + round(1.35 * (SHIFT_BOOST * 1.7)))
@@ -77,10 +99,6 @@ func _physics_process(delta: float) -> void:
 			var random = randi_range(-1, 1)
 			SPAWN_GROUPS = clamp(SPAWN_GROUPS + random, 1, 25)
 		GLOBAL_OBSTACLE_SPEED += 0.0015
-		
-		if score > 0 and score >= SaveManager.save_data["highscore"]:
-			SaveManager.save_data["highscore"] = score
-			SaveManager.save_file()
 		
 		if Input.is_action_pressed("faster"):
 			shifting = true
